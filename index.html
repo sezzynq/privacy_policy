@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности | Мёртвый доступ</title>
+    <style>
+        :root {
+            --bg-color: #0f0f15;
+            --text-color: #e0e0e0;
+            --accent-color: #8b0000;
+            --secondary-color: #3a3a4a;
+            --highlight-color: #a52a2a;
+        }
+        
+        @font-face {
+            font-family: 'Gothic';
+            src: url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+        
+        h2 {
+            color: var(--highlight-color);
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1rem;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        p, li {
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+        }
+        
+        .warning-box {
+            background-color: rgba(139, 0, 0, 0.2);
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+            position: relative;
+            overflow: hidden;
+            animation: pulseBorder 3s infinite alternate;
+        }
+        
+        .warning-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 65%, rgba(139, 0, 0, 0.1) 100%);
+            pointer-events: none;
+        }
+        
+        .skull-icon {
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            vertical-align: middle;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--secondary-color);
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulseBorder {
+            0% { border-left-color: var(--accent-color); }
+            100% { border-left-color: var(--highlight-color); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Эффекты для списка */
+        li {
+            position: relative;
+            padding-left: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        li:hover {
+            color: var(--highlight-color);
+            padding-left: 1.5rem;
+        }
+        
+        li::before {
+            content: '⚰️';
+            position: absolute;
+            left: -1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        li:hover::before {
+            opacity: 1;
+            left: -0.5rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ <span class="skull-icon">☠️</span> УСЛОВИЯ ПРЕДОСТАВЛЕНИЯ УСЛУГ</h1>
+        </header>
+        
+        <main>
+            <p>Настоящий документ регламентирует взаимоотношения между Продавцом цифрового продукта (далее — «Продавец») и Покупателем (далее — «Клиент») в рамках осуществления сделки купли-продажи специализированного программного обеспечения.</p>
+            
+            <h2>1. ПРЕДМЕТ СОГЛАШЕНИЯ</h2>
+            <p>1.1. Продавец осуществляет реализацию цифровых решений исключительно в развлекательных целях, без каких-либо гарантий функциональности, совместимости или применимости в конкретных условиях.</p>
+            <p>1.2. Компания ⚰️🔓 МЁРТВЫЙ ДОСТУП, равно как и мессенджер Telegram, не имеют ни прямого, ни косвенного отношения к предоставляемому продукту и не несут ответственности за его использование.</p>
+            
+            <h2>2. ОТСУТСТВИЕ ГАРАНТИЙ И ОТВЕТСТВЕННОСТИ</h2>
+            <p>2.1. Продукт предоставляется на условиях «AS IS» («как есть»), что подразумевает отсутствие каких-либо гарантийных обязательств со стороны Продавца.</p>
+            <p>2.2. В случае неработоспособности, некорректного функционирования или иных технических ограничений, возврат денежных средств не предусмотрен.</p>
+            <p>2.3. Клиент осознает и соглашается с тем, что приобретение продукта осуществляется на свой страх и риск, а Продавец не обязан оказывать техническую поддержку или устранять возможные неисправности.</p>
+            
+            <h2>3. ПОРЯДОК ВЗАИМОДЕЙСТВИЯ</h2>
+            <p>3.1. После завершения сделки и получения отзыва (либо отсутствия такового в установленный срок), учетная запись Клиента подлежит архивации в целях оптимизации рабочего пространства и минимизации информационного шума.</p>
+            <p>3.2. Любые претензии, связанные с функционалом продукта, признаются неподлежащими рассмотрению ввиду отсутствия юридических и фактических оснований для их удовлетворения.</p>
+            
+            <h2>4. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ</h2>
+            <p>4.1. Совершая акцепт настоящих условий, Клиент подтверждает свое полное и безоговорочное согласие со всеми изложенными положениями.</p>
+            <p>4.2. Настоящая политика может быть изменена в одностороннем порядке без уведомления Покупателя.</p>
+            
+            <div class="warning-box">
+                <p>Приобретая продукт, вы автоматически соглашаетесь с тем, что:</p>
+                <ul>
+                    <li>Не существует понятия «гарантия».</li>
+                    <li>Не существует понятия «техподдержка».</li>
+                    <li>Не существует понятия «рефанд».</li>
+                </ul>
+                <p>Вы платите за цифровой файл — его дальнейшая судьба вас не касается.</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2025 ⚰️🔓 МЁРТВЫЙ ДОСТУП | Все права защищены</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Добавляем дополнительные анимации при прокрутке
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('h2, p, li');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+            
+            // Анимация для черепа в заголовке
+            const skull = document.querySelector('.skull-icon');
+            setInterval(() => {
+                skull.style.transform = 'rotate(360deg)';
+                setTimeout(() => {
+                    skull.style.transform = 'rotate(0deg)';
+                }, 1000);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
